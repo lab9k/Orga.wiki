@@ -14,7 +14,23 @@ Deze pagina beschrijft de workflow van de integratie van een software applicatie
 
 ### Stap 1: Image migreren naar DockerHub
 
+* Log in op [DockerHub](https://hub.docker.com/) met de Lab9K credentials.
+* Creëer een repository op Docker Hub. De setup spreekt voor zichzelf.
+* Push de image naar de repository:
+```yaml
+docker push <hub-user>/<repo-name>:<tag>
+```
 
+(`<tag>` is optioneel)
+
+Bijvoorbeeld: 
+```
+docker push lab9k/hello-world
+```
+
+* De image is nu geüpload naar de betreffende repository 'hello world'.
+
+Klik [hier](https://docs.docker.com/docker-hub/repos/#pushing-a-repository-image-to-docker-hub) voor meer informatie.
 
 ### Stap 2: Connectie maken met de Kubernetes cluster
 
