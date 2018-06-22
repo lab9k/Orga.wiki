@@ -87,3 +87,5 @@ spec:
 ```
 
 ### Stap 5: Publiceren van een applicatie
+
+(Under construction)
