@@ -4,6 +4,6 @@ Deze pagina beschrijft de workflow van de integratie van een software applicatie
 
 ### Prerequisites
 
-* Een Docker image van een bepaalde applicatie is reeds beschikbaar (zie [stap 1 : creatie Kubernetes cluster en Docker image](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images).
+* Een Docker image van een bepaalde applicatie is reeds beschikbaar (zie [stap 1 : creatie Kubernetes cluster en Docker image](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images)).
 * Toegang tot een DockerHub account.
 
