@@ -1,0 +1,1 @@
+Deze pagina beschrijft de workflow van een software applicatie op het Azure Cloud platform door middel van een  Kubernetes cluster.
