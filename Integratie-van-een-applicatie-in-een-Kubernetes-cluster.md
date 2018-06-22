@@ -1,12 +1,13 @@
 # Integratie van een applicatie in een Kubernetes cluster
 
-Deze pagina beschrijft de workflow van de integratie van een software applicatie in een Kubernetes cluster op het Azure Cloud platform. In de laatste rubriek kan men eveneens vinden hoe een applicatie online gepubliceerd kan worden.
+Op deze pagina vindt men de workflow van de integratie van een software applicatie in een Kubernetes cluster op het Azure Cloud platform. De laatste stap wordt beschreven hoe men eveneens een applicatie online kan publiceren.
 
 ### Prerequisites
 
 * Een Docker image van een bepaalde applicatie is reeds beschikbaar (zie [stap 1 : creatie Kubernetes cluster en Docker image](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images)).
 * Docker container kan reeds lokaal uitgerold en gedraaid worden.
 * Toegang tot de Lab9K DockerHub account.
+* Om de cluster aan te spreken via de CLI is enige kennis met betrekking tot het `kubectl` commando vereist. Een andere mogelijkheid is om naar de Lab9K-AKS te gaan op het Azure Cloud Dashboard.
 
 ## Workflow
 
@@ -30,17 +31,16 @@ docker push lab9k/hello-world
 
 * De image is nu geüpload naar de betreffende repository 'hello world'.
 
-Klik [hier](https://docs.docker.com/docker-hub/repos/#pushing-a-repository-image-to-docker-hub) voor meer informatie.
+Klik [hier](https://docs.docker.com/docker-hub/repos/#pushing-a-repository-image-to-docker-hub) voor meer informatie over het aanmaken van een repository op DockerHub.
 
 ### Stap 2: Connectie maken met de Kubernetes cluster
 
-### Stap 3: Kubernetes deployment file genereren
+* Mocht dit nog niet eerder gebeurd zijn, dan kan men [hier](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images) vinden hoe men connecteert met de Kubernetes cluster van Lab9K via de CLI (zie prerequisites). Een andere mogelijkheid is het Azure Cloud Dashboard.
 
-### Stap 4: Uitvoeren van deployment file
+[Hier](https://kubernetes.io/docs/tasks/access-application-cluster/) meer informatie over de toegankelijkheid van een Kubernetes cluster.
 
-### Stap 5: Aanmaken van een service file 
+### Stap 3: Genereren en uitvoeren van de Kubernetes deployment file
 
-## Publiceren van een applicatie
+### Stap 4: Genereren en uitvoeren van Kubernetes deployment file
 
-
-
+### Stap 5: Publiceren van een applicatie
