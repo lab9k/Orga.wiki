@@ -41,6 +41,27 @@ Klik [hier](https://docs.docker.com/docker-hub/repos/#pushing-a-repository-image
 
 ### Stap 3: Genereren en uitvoeren van de Kubernetes deployment file
 
+```
+apiVersion: apps/v1beta1
+kind: Deployment
+metadata:
+ name: hello-world-deployment
+spec:
+ replicas: 1
+ template:
+   metadata:
+     labels:
+       app: hello-world
+   spec:
+     containers:
+       - image: “gokul93/hello-world:latest”
+         imagePullPolicy: Always
+         name: hello-world-container
+         ports: 
+- containerPort: 8080
+```
+
+
 ### Stap 4: Genereren en uitvoeren van Kubernetes deployment file
 
 ### Stap 5: Publiceren van een applicatie
