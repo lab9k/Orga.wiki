@@ -64,4 +64,17 @@ spec:
 
 ### Stap 4: Genereren en uitvoeren van Kubernetes deployment file
 
+```
+apiVersion: v1
+kind: Service
+metadata:
+ name: my-api
+spec:
+ type: LoadBalancer
+ ports:
+ - port: 80
+ selector:
+   app: my-api
+```
+
 ### Stap 5: Publiceren van een applicatie
