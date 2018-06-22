@@ -65,8 +65,11 @@ npm install --save-dev nodemon
 
 * Build docker image:
 ```yaml
-docker build -t <username>/<projectname> .
+docker build -t <username>/<projectname>:<tag> .
 ```
+
+(Als `<tag>` niet ingevuld is, wordt dit automatisch vervangen door `latest`)
+
 * Start docker container:
 ```yaml
 docker run -p 49160:3200 -d <username>/<image>
