@@ -46,6 +46,8 @@ az aks browse --resource-group Lab9K-Group --name Lab9K-k8s-Cluster
 
 ### Stap 3: Genereren en uitvoeren van de Kubernetes deployment file
 
+(Under construction)
+
 ```
 apiVersion: apps/v1beta1
 kind: Deployment
@@ -68,6 +70,8 @@ spec:
 
 
 ### Stap 4: Genereren en uitvoeren van Kubernetes deployment file
+
+(Under construction)
 
 ```
 apiVersion: v1
