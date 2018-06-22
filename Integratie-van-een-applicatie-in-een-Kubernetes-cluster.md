@@ -35,7 +35,7 @@ Klik [hier](https://docs.docker.com/docker-hub/repos/#pushing-a-repository-image
 
 ### Stap 2: Connectie maken met de Kubernetes cluster
 
-* Mocht dit nog niet eerder gebeurd zijn, dan kan men [hier](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images) vinden hoe men connecteert met de Kubernetes cluster van Lab9K via de CLI (zie prerequisites). Een andere mogelijkheid is het Azure Cloud Dashboard.
+* Mocht dit nog niet eerder gebeurd zijn, dan kan men [hier](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images) (onder de rubriek 'routering / koppeling aan een Kubernetes cluster') vinden hoe men connecteert met de Kubernetes cluster van Lab9K via de CLI (zie prerequisites). Een andere mogelijkheid is het Azure Cloud Dashboard.
 
 [Hier](https://kubernetes.io/docs/tasks/access-application-cluster/) meer informatie over de toegankelijkheid van een Kubernetes cluster.
 
