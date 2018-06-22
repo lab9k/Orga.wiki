@@ -6,9 +6,13 @@ Op deze pagina wordt uitgelegd hoe een Kubernetes cluster gecreëerd kan worden 
 
 Een Docker container is in principe een afzonderlijk proces dat op een Docker Engine draait, dit in tegenstelling tot virtuele machines die draaien op een Guest OS. Dat wilt dus zeggen dat Docker processen niet op een host operating system runnen maar wel samen op een engine dat op een centraal operating systeem staat. 
 
-Kortom, aangezien containers afzonderlijke processen zijn, levert dat tal van voordelen op ten opzichte van het gebruik van stand alone servers en virtuele machines. In eerste instantie creëert en host men geïsoleerde applicaties, wat wilt zeggen dat deze niet geïnterfereerd worden door het verkeerd lopen van een ander proces. Op die manier zijn containers een stuk robuuster en performanter dan wanneer met meerdere processen op één VM zou draaien. Aangezien containers niet op een Guest OS draaien, nemen deze ook veel minder geheugen in beslag dan een VM. Bovendien is een container ook zeer flexibel en exporteerbaar: waar men een container ook host, men mag er altijd vanuit gaan dat dit werkt en een autonoom proces is zonder veel platform afhankelijke configuraties. 
+Kortom, aangezien containers afzonderlijke processen zijn, levert dat tal van voordelen op ten opzichte van het gebruik van stand alone servers en virtuele machines. In eerste instantie creëert en host men **geïsoleerde applicaties**, wat wilt zeggen dat deze niet geïnterfereerd worden door het verkeerd lopen van een ander proces. Op die manier zijn containers een stuk **robuuster en performanter** dan wanneer met meerdere processen op één VM zou draaien. Aangezien containers niet op een Guest OS draaien, nemen deze ook **veel minder geheugen in beslag** dan een VM. Bovendien is een container ook zeer **flexibel en exporteerbaar**: waar men een container ook host, men mag er altijd vanuit gaan dat dit werkt en een autonoom proces is zonder veel platform afhankelijke configuraties. 
 
 ### Wat is AKS ?
+
+[Azure Kubernetes Cluster](https://azure.microsoft.com/en-us/services/kubernetes-service/) is een Kubernetes management tool die ondersteuning biedt aan een cluster van containers. AKS is een productnaam van Microsoft. Eigenlijk is het beter om te leren begrijpen wat Kubernetes is. Containers op zich kunnen enkel - door middel van DockerHub bijvoorbeeld - geüpload en gehost worden. Als er aanpassingen moeten gebeuren aan deze container is dit meestal een vrij ingewikkeld proces en als deze down zou gaan, is het heel moeilijk om dit te monitoren en moet deze opnieuw manueel worden herstart. Hier komt Kubernetes aan te pas: Kubernetes is een COC (Cluster Orchestration Tool) dat instaat voor deployment, scaling, logging, monitoring en load-balancing van applicaties. 
+
+
 
 ### Prerequisites
 
