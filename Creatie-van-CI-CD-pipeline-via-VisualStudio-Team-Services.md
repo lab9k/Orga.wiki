@@ -14,6 +14,7 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
 -   Werkende applicatie met versie controle via GitHub
     -   Repo op Lab9K GitHub account.
     -   Repo met master en development branch.
+-   Docker geinstallerd op uw pc
 -   Toegang tot het Lab9K Azure portaal.
 -   Toegang tot de Lab9K Visual Studio Team Services.
 
@@ -25,13 +26,39 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
     - [prerequisites](#prerequisites)
     - [Workflow index](#workflow-index)
     - [Workflow](#workflow)
-        - [Maken van een docker image](#maken-van-een-docker-image)
+        - [Aanmaken van een docker image](#aanmaken-van-een-docker-image)
+            - [Dockerfile template](#dockerfile-template)
+            - [Dockerfile fields](#dockerfile-fields)
 
 ## Workflow
 
-### Maken van een docker image
+### Aanmaken van een docker image
 
-> In deze stap gaan we de applicatie omvormen tot een docker image.
+> In deze stap gaan we de applicatie omvormen tot een docker image. Het volgende voorbeeld zal gegeven worden voor een node.js/Express applicatie.
+
+Maak een nieuw bestand aan genaamd **Dockerfile** in de root folder van het project.
+De in houd van dit bestand ziet er als volgt uit: (voorbeeld voor een NodeJs applicatie)
+
+#### Dockerfile template
+
+```yaml
+FROM node:8.9-alpine
+ENV NODE_ENV development
+WORKDIR /usr/src/app
+COPY ["package.json", "package-lock.json*", "npm-shrinkwrap.json*", "./"]
+RUN npm install --development --silent
+COPY . .
+EXPOSE 3000
+CMD npm start
+```
+
+#### Dockerfile fields
+
+> Enkel de belangrijke fields worden overlopen. De andere mogen onaangetast blijven.
+
+```
+FROM node:8.9-alpine
+```
 
 toevoegen van dockerfile + uitleg
 toevoegen van deployment en service file + uitleg
