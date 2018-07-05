@@ -2,8 +2,8 @@
 
 ### Info
 
-- Auteur: [Pieter-Jan Philips](https://github.com/dhrpieterjan) 
-- Publicatie datum: 06/07/2018
+-   Auteur: [Pieter-Jan Philips](https://github.com/dhrpieterjan)
+-   Publicatie datum: 06/07/2018
 
 ## Inleiding
 
@@ -11,13 +11,27 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
 
 ## prerequisites
 
-- Werkende applicatie met versie controle via GitHub liefst via het Lab9K GitHub account.
-- Toegang tot het Lab9K Azure portaal.
-- Toegang tot de Lab9K Visual Studio Team Services.
+-   Werkende applicatie met versie controle via GitHub
+    -   Repo op Lab9K GitHub account.
+    -   Repo met master en development branch.
+-   Toegang tot het Lab9K Azure portaal.
+-   Toegang tot de Lab9K Visual Studio Team Services.
 
 ## Workflow index
 
+- [Creatie van CI/CD pipeline via VisualStudio Team Services](#creatie-van-cicd-pipeline-via-visualstudio-team-services)
+        - [Info](#info)
+    - [Inleiding](#inleiding)
+    - [prerequisites](#prerequisites)
+    - [Workflow index](#workflow-index)
+    - [Workflow](#workflow)
+        - [Maken van een docker image](#maken-van-een-docker-image)
+
 ## Workflow
+
+### Maken van een docker image
+
+> In deze stap gaan we de applicatie omvormen tot een docker image.
 
 toevoegen van dockerfile + uitleg
 toevoegen van deployment en service file + uitleg
