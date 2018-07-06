@@ -29,7 +29,10 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
         - [Aanmaken van een docker image](#aanmaken-van-een-docker-image)
             - [Dockerfile template](#dockerfile-template)
             - [Dockerfile fields](#dockerfile-fields)
-            - [Bouwen van de Docker image](#bouwen-van-de-docker-image)
+            - [Bouwen van de Docker image en Container](#bouwen-van-de-docker-image-en-container)
+        - [Connectie maken met de Lab9K Azure Kubernetes Server](#connectie-maken-met-de-lab9k-azure-kubernetes-server)
+            - [Verkrijgen van de credentials](#verkrijgen-van-de-credentials)
+            - [Installatie van AZCLI en Kubectl](#installatie-van-azcli-en-kubectl)
 
 ## Workflow
 
@@ -75,12 +78,12 @@ ENV NODE_ENV development
 EXPOSE 3000
 ```
 
-#### Bouwen van de Docker image
+#### Bouwen van de Docker image en Container
 
 Nu men de Dockerfile heeft toegevoegd aan het project kan men de dockerimage opbouwen. Zorg ervoor dat docker is geinstalleerd op het systeem en dat de docker deamon opgestart is.
 
 Om de Dockerimage te bouwen opent men de terminal en voert men volgend commando uit:
-Vervang hier de projectnaam door de naam van het project (deuh!)
+Vervang hier de projectnaam door de naam van het project zonder spatie!
 
 ```sh
 docker build -t localTestImage/<projectnaam> .
@@ -99,10 +102,41 @@ Na het uitvoeren van bevenstaand commando kan men de logs van de container bekij
 
 > Enkel na het correct werken van de docker image en Container kan men verder gaan met het opbouwen van de CI/CD workflow.
 
-toevoegen van deployment en service file + uitleg
+### Connectie maken met de Lab9K Azure Kubernetes Server
 
-Lokaal connectie maken met de k8s kluster
-hoe bekijken van de logs
+#### Verkrijgen van de credentials
+
+De credentials kan je verkrijgen bij Hans.
+Log hiermee in op het Azure Developer portaal en ga naar de Kubernetes resource.
+
+#### Installatie van AZCLI en Kubectl
+
+-   Om lokaal connectie te maken met de kubernetes cluster heeft men nood aan de Azure CLI tool:
+    Installatie hiervan vind je terug op [deze link](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest).
+
+-   Na de installatie hiervan gaan we kubectl installeren en connectie maken met de K8S cluster.
+    Volgend commando zal kubectl installeren:
+
+```sh
+az aks install-cli
+```
+
+-   Volgend commando zal de nodige credentials ophalen en in de kubeclt configfile `~/.kube/config` zetten:
+
+```sh
+az aks get-credentials --resource-group lab9k-kubernetes-resource-group --name lab9k-kubernetes-cluster
+```
+
+-   Na het installeren van deze softwaren en creds kan men aan de hand van volgend commando het cluster dashboard bekijken:
+    Meer info over de kubernetes Dashboard vind men [hier](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
+
+```sh
+az aks browse --resource-group lab9k-kubernetes-resource-group --name lab9k-kubernetes-cluster
+```
+
+> Na deze stap moet je aan de hand van het commando `kubectl cluster-info` de info over de cluster kunnen bekijken.
+
+toevoegen van deployment en service file + uitleg
 
 Aanmaken CI + uitleg
 Aanmaken CD + uitleg
