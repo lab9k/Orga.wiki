@@ -13,7 +13,7 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
 
 -   Werkende applicatie met versie controle via GitHub
     -   Repo op Lab9K GitHub account.
-    -   Repo met master en development branch.
+    -   Repo met master, development en release branch.
 -   Docker geinstallerd op uw pc
 -   Toegang tot het Lab9K Azure portaal.
 -   Toegang tot de Lab9K Visual Studio Team Services.
@@ -29,6 +29,7 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
         - [Aanmaken van een docker image](#aanmaken-van-een-docker-image)
             - [Dockerfile template](#dockerfile-template)
             - [Dockerfile fields](#dockerfile-fields)
+            - [Bouwen van de Docker image](#bouwen-van-de-docker-image)
 
 ## Workflow
 
@@ -36,8 +37,8 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
 
 > In deze stap gaan we de applicatie omvormen tot een docker image. Het volgende voorbeeld zal gegeven worden voor een node.js/Express applicatie.
 
-Maak een nieuw bestand aan genaamd **Dockerfile** in de root folder van het project.
-De in houd van dit bestand ziet er als volgt uit: (voorbeeld voor een NodeJs applicatie)
+Maak een nieuw bestand aan genaamd **Dockerfile** aan in de root folder van het project.
+De inhoud van dit bestand ziet er als volgt uit: (voorbeeld voor een NodeJs applicatie)
 
 #### Dockerfile template
 
@@ -54,13 +55,50 @@ CMD npm start
 
 #### Dockerfile fields
 
-> Enkel de belangrijke fields worden overlopen. De andere mogen onaangetast blijven.
+> Enkel de fields die mogen worden aangepast worden bekeken. De andere moeten onaangetast blijven.
 
-```
+-   Nodejs versie: bekijk [NodeJS versies](https://hub.docker.com/_/node/) op Dockerhub en neem de versie die je terugvind op uw locaal systeem via het commando `node --version`.
+
+```yaml
 FROM node:8.9-alpine
 ```
 
-toevoegen van dockerfile + uitleg
+-   Nodejs environment variabele: indien de applicatie in testfase zit mag je hier development laten staan. Indien men wenst over te gaan naar production maakt men hier **_production_** van.
+
+```yaml
+ENV NODE_ENV development
+```
+
+-   Nodejs poort: deze poort is gespecifierd in de `bin/www` file. Indien het project opstart op een andere poort moet je deze variabele aanpassen.
+
+```yaml
+EXPOSE 3000
+```
+
+#### Bouwen van de Docker image
+
+Nu men de Dockerfile heeft toegevoegd aan het project kan men de dockerimage opbouwen. Zorg ervoor dat docker is geinstalleerd op het systeem en dat de docker deamon opgestart is.
+
+Om de Dockerimage te bouwen opent men de terminal en voert men volgend commando uit:
+Vervang hier de projectnaam door de naam van het project (deuh!)
+
+```sh
+docker build -t localTestImage/<projectnaam> .
+```
+
+Na het succesvol uitvoeren hiervan heeft en een image van de applicatie. Om deze container nu lokaal op te starten voert men dit uit: (lees eers de uitleg bij de variabelen)
+
+```sh
+docker run --rm -p 80:3000 localTestImage/<projectnaam>
+```
+
+-   De `--rm` zal er voor zorgen dat de container na het stoppen van dit commando zal verwijderd worden. Met andere woorden moet de terminal blijven openstaan tijdens het runnen van de container.
+-   De `-p 80:3000` zal er voor zorgen dat er een link is op de localhost:80 die alles doorstuurd naar de container op poort 3000 (Dit is de poort die men gespecifierd heeft in de Dockerfile)
+
+Na het uitvoeren van bevenstaand commando kan men de logs van de container bekijken in de terminal en surfen naar localhost:80 om de werking van de applicatie te bekijken.
+
+> Enkel na het correct werken van de docker image en Container kan men verder gaan met het opbouwen van de CI/CD workflow.
+
 toevoegen van deployment en service file + uitleg
 
 Lokaal connectie maken met de k8s kluster
