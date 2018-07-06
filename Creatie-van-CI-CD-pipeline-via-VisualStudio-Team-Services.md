@@ -37,7 +37,7 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
             - [Verkrijgen van de credentials](#verkrijgen-van-de-credentials-1)
             - [Aanmaken van de Continuous Integration pipeline](#aanmaken-van-de-continuous-integration-pipeline)
                 - [Build fase](#build-fase)
-                - [Upload fase](#upload-fase)
+                - [Push fase](#push-fase)
 
 ## Workflow
 
@@ -148,7 +148,7 @@ az aks browse --resource-group lab9k-kubernetes-resource-group --name lab9k-kube
 De CI/CD workflow wordt aangemaakt op het [Lab9K Visualstudio Team services portaal](https://lab9k.visualstudio.com).
 De credentials zijn dezelfde als die van het Azure portaal.
 
-Om van start te gaan navigeer je naar het project met de naam `CI-CD` en ga dan door naar het build and release tabblad.
+Om van start te gaan navigeer je naar het project met de naam `CI-CD` en ga dan door naar het **build and release** tabblad. En vervolgens naar builds.
 
 ![nav](img/nav.png)
 
@@ -156,9 +156,29 @@ Om van start te gaan navigeer je naar het project met de naam `CI-CD` en ga dan 
 
 De Continuous Integration pipeline bestaat uit 2 delen, in het eerste deel gaat men de build fase aanmeken en testen, en in het 2de deel gaan we de build oploaden naar de Lab9K DockerHub.
 
+Om deze 2 fases aan te maken starten we met een nieuwe build.
+
+1.  Klink hiervoor op de **+ NEW** knop rechts bovenaan.
+2.  Bij "Select a source" kies je voor **GitHub**
+    1.  Bij "Repository" klik je op de 3 puntjes rechts en klik vervolgens op "load all repositories". Selecteer vervolgens de juiste repo.
+    2.  bij "Default branch for manual and scheduled builds" selecteer je de branch waar je de build voor wil aanmaken.
+3.  Klik op continue.
+4.  Bij "Select a template" zoek je in de balk naar **Docker Container Template**
+5.  Klik **apply**
+
+In volgende figuur ziet men onder fase 1 de 2 fases.
+
+![build](img/buildoverview.png)
+
+Verander hier de naam naar `<project naam> - Container build and push to Docker hub`, en zorg dat de Agent-queue op `Hosted Linux Preview` staat.
+
 ##### Build fase
 
-##### Upload fase
+Onder de build fase, zorg ervoor dat de waaren overeenkomen met die in de afbeelding:
+
+![build](img/build.png)
+
+##### Push fase
 
 Aanmaken CI + uitleg
 Aanmaken CD + uitleg
