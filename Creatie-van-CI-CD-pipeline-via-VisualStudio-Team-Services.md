@@ -33,6 +33,11 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
         - [Connectie maken met de Lab9K Azure Kubernetes Server](#connectie-maken-met-de-lab9k-azure-kubernetes-server)
             - [Verkrijgen van de credentials](#verkrijgen-van-de-credentials)
             - [Installatie van AZCLI en Kubectl](#installatie-van-azcli-en-kubectl)
+        - [De Continuous Integration pipeline.](#de-continuous-integration-pipeline)
+            - [Verkrijgen van de credentials](#verkrijgen-van-de-credentials-1)
+            - [Aanmaken van de Continuous Integration pipeline](#aanmaken-van-de-continuous-integration-pipeline)
+                - [Build fase](#build-fase)
+                - [Upload fase](#upload-fase)
 
 ## Workflow
 
@@ -136,9 +141,27 @@ az aks browse --resource-group lab9k-kubernetes-resource-group --name lab9k-kube
 
 > Na deze stap moet je aan de hand van het commando `kubectl cluster-info` de info over de cluster kunnen bekijken.
 
-toevoegen van deployment en service file + uitleg
+### De Continuous Integration pipeline.
+
+#### Verkrijgen van de credentials
+
+De CI/CD workflow wordt aangemaakt op het [Lab9K Visualstudio Team services portaal](https://lab9k.visualstudio.com).
+De credentials zijn dezelfde als die van het Azure portaal.
+
+Om van start te gaan navigeer je naar het project met de naam `CI-CD` en ga dan door naar het build and release tabblad.
+
+![nav](img/nav.png)
+
+#### Aanmaken van de Continuous Integration pipeline
+
+De Continuous Integration pipeline bestaat uit 2 delen, in het eerste deel gaat men de build fase aanmeken en testen, en in het 2de deel gaan we de build oploaden naar de Lab9K DockerHub.
+
+##### Build fase
+
+##### Upload fase
 
 Aanmaken CI + uitleg
 Aanmaken CD + uitleg
 
+toevoegen van deployment en service file + uitleg
 runnen van de servicefile
