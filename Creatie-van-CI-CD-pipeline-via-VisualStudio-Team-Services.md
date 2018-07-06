@@ -305,6 +305,7 @@ Dit kan je doen door op de plus te klikken en voor de eerste 2 een "Deploy to ku
 
 ![set](img/set.png)
 
-Aanmaken CD + uitleg
+TODO:
 
+Aanmaken CD + uitleg
 runnen van de servicefile
