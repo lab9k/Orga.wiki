@@ -41,7 +41,15 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
                 - [Build variabelen](#build-variabelen)
                 - [Triggers](#triggers)
                 - [Finaliseren](#finaliseren)
-        - [De Continuous Deployment pipeline.](#de-continuous-deployment-pipeline)
+        - [De Deployment en Service files](#de-deployment-en-service-files)
+            - [Deployment file](#deployment-file)
+            - [Service file](#service-file)
+        - [De Continuous Deployment pipeline](#de-continuous-deployment-pipeline)
+            - [Aanmaken van de Continuous Deployment pipeline](#aanmaken-van-de-continuous-deployment-pipeline)
+            - [Aanmaken verschillende fasen](#aanmaken-verschillende-fasen)
+            - [Fase 1: Kubectl delete old deployment](#fase-1-kubectl-delete-old-deployment)
+            - [Fase 2: Kubectl apply new deployment](#fase-2-kubectl-apply-new-deployment)
+            - [Fase 3: Kubectl update enviroment vars](#fase-3-kubectl-update-enviroment-vars)
 
 ## Workflow
 
@@ -54,7 +62,7 @@ De inhoud van dit bestand ziet er als volgt uit: (voorbeeld voor een NodeJs appl
 
 #### Dockerfile template
 
-```yaml
+```dockerfile
 FROM node:8.9-alpine
 ENV NODE_ENV development
 WORKDIR /usr/src/app
@@ -71,19 +79,19 @@ CMD npm start
 
 -   Nodejs versie: bekijk [NodeJS versies](https://hub.docker.com/_/node/) op Dockerhub en neem de versie die je terugvind op uw locaal systeem via het commando `node --version`.
 
-```yaml
+```dockerfile
 FROM node:8.9-alpine
 ```
 
 -   Nodejs environment variabele: indien de applicatie in testfase zit mag je hier development laten staan. Indien men wenst over te gaan naar production maakt men hier **_production_** van.
 
-```yaml
+```dockerfile
 ENV NODE_ENV development
 ```
 
 -   Nodejs poort: deze poort is gespecifierd in de `bin/www` file. Indien het project opstart op een andere poort moet je deze variabele aanpassen.
 
-```yaml
+```dockerfile
 EXPOSE 3000
 ```
 
@@ -206,10 +214,97 @@ Om de build fase te testen druk je ten slotte 2 maal op **"Save and Queue"**.
 
 > Na deze eerste build fase moet met controleren of de image correct is opgeload naar [dockerhub](https://hub.docker.com/u/lab9k/), bekijk hier of de repository correct is aangemaakt en of **Last pushed** waarde op een aantal seconden geleden staat. Indien dit alles in orde is kan je door gaan naar de Continuous Deployment fase.
 
-### De Continuous Deployment pipeline.
+> Indien je enkel de images wil maken of wil kijken of de build succesvol is kan je bij deze stap stoppen.
 
-Aanmaken CI + uitleg
+### De Deployment en Service files
+
+Om de applicatie te laten draaien in de Lab9K Kubernetes cluster hebben we nood aan een deployment file. Om de applicatie toegankelijk te maken naar de buitenwereld hebben we nood aan een Service file. Deze bestanden worden in volgende paragrafen besproken. Deze 2 bestanden dienen toegevoegd te worden aan de root van het project.
+
+#### Deployment file
+
+Maak de file `<projectName>deploymentfile.yaml` aan met volgende inhoud in de root van het project. Let op dat alle in te vullen waarden **kleine letters** moeten zijn en **geen spaties** mogen bevatten.
+
+```yml
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: <projectName>
+  labels:
+    component: <projectName>
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: <projectName>
+  template:
+    metadata:
+      labels:
+        app: <projectName>
+    spec:
+      containers:
+        - name: <projectName>
+          image: lab9k/<projectName>:latest
+          imagePullPolicy: Always
+          ports:
+- containerPort: 3000
+```
+
+#### Service file
+
+Maak de file `<projectName>service.yaml` aan met volgende inhoud in de root van het project. **Pas hier de variabele projectName aan met dezelfde waarde als in de deploymentfile!**
+
+```yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: <projectName>-lb
+  labels:
+    app: <projectName>-lb
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: <projectName>
+type: LoadBalancer
+```
+
+### De Continuous Deployment pipeline
+
+Als laatste stap gaan we de update van de Dockerhub repository gaan gebruiken als trigger om de deploymentfile aan te passen in de cluster.
+
+#### Aanmaken van de Continuous Deployment pipeline
+
+![build](img/buildrelease.png)
+
+1.  Bij de "Select a template" selecter je **"Deploy to a Kubernetes cluster"**
+2.  Vul bij **environment name** "\<projectName\> DEV Deployment" in.
+3.  klik vervlgens op "1 hase, 1 task"
+    1.  ![1](img/1.png)
+
+#### Aanmaken verschillende fasen
+
+Maak 3 fasen aan genaamd: "Kubectl delete old deployment", "Kubectl apply new deployment" en "Kubectl update enviroment vars"
+Dit kan je doen door op de plus te klikken en voor de eerste 2 een "Deploy to kubernetes" template te gebruiken en voor de laatste een "Kubernetes general task".
+
+![fases](img/fases.png)
+
+#### Fase 1: Kubectl delete old deployment
+
+![delete](img/delete.png)
+
+#### Fase 2: Kubectl apply new deployment
+
+![create](img/create.png)
+
+#### Fase 3: Kubectl update enviroment vars
+
+![set](img/set.png)
+
 Aanmaken CD + uitleg
 
-toevoegen van deployment en service file + uitleg
 runnen van de servicefile
