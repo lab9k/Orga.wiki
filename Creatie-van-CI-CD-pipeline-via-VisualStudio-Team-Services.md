@@ -45,11 +45,15 @@ Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Con
             - [Deployment file](#deployment-file)
             - [Service file](#service-file)
         - [De Continuous Deployment pipeline](#de-continuous-deployment-pipeline)
+            - [Aanmaken van de Artifacts](#aanmaken-van-de-artifacts)
             - [Aanmaken van de Continuous Deployment pipeline](#aanmaken-van-de-continuous-deployment-pipeline)
             - [Aanmaken verschillende fasen](#aanmaken-verschillende-fasen)
             - [Fase 1: Kubectl delete old deployment](#fase-1-kubectl-delete-old-deployment)
             - [Fase 2: Kubectl apply new deployment](#fase-2-kubectl-apply-new-deployment)
             - [Fase 3: Kubectl update enviroment vars](#fase-3-kubectl-update-enviroment-vars)
+            - [Fase 4: Finishing up](#fase-4-finishing-up)
+        - [De finale manuele stap](#de-finale-manuele-stap)
+        - [De flow](#de-flow)
 
 ## Workflow
 
@@ -277,9 +281,27 @@ type: LoadBalancer
 
 Als laatste stap gaan we de update van de Dockerhub repository gaan gebruiken als trigger om de deploymentfile aan te passen in de cluster.
 
-#### Aanmaken van de Continuous Deployment pipeline
-
 ![build](img/buildrelease.png)
+
+#### Aanmaken van de Artifacts
+
+Klik bij de Artifacts op **+ Add**
+Als eerste articat gaan we de Lab9K Docker hub gaan toevoegen.
+Bij repository selecteer je de repositorie van de applicatie die je wenst te automatiseren.
+
+![dockerhubartifact](img/dha.png)
+
+Klik bij de Artifacts nogmaals op **+ Add**
+Om aan de depolyments file te kunnen moeten we hier ook toegang hebben tot de github repo.
+Zorg nogmaals dat alle velden overeenkomen met degene in de foto.
+Bij Source (repository) kies je de juiste repo en bij Source alias voeg je \_files toe aan de naam.
+
+![githubarticast](img/gha.png)
+
+Om de DC nu te automatiseren klik je op de bliksemschicht aan de dockerhun artifact en zet je de schakelaar aan. Nu zal de CD pipelina automatisch runnen wanneer de docker image op dockerhub geupdate wordt.
+![cdau](img/cdau.png)
+
+#### Aanmaken van de Continuous Deployment pipeline
 
 1.  Bij de "Select a template" selecter je **"Deploy to a Kubernetes cluster"**
 2.  Vul bij **environment name** "\<projectName\> DEV Deployment" in.
@@ -295,17 +317,44 @@ Dit kan je doen door op de plus te klikken en voor de eerste 2 een "Deploy to ku
 
 #### Fase 1: Kubectl delete old deployment
 
+In de eerste fase gaat men de oude deployment verwijderen. Zorg ervoor dat elke waarde in de foto overeenkomt met de waarde in de release fase. De ware de van de **Arguments** moet je veranderen door locaal het commando uit te voeren `kubectl get deployments` en hier de deployment.apps/<deployment> waarde te gebruiken.
+
+Aangezien deze deployment file niet aanwezig kan zijn zal een delete ook falen. Verander hiervoor onder het tabblad **Control Options** de **Run this task** waarde op **Even if a previous task has failed, unless the deployment was canceled**.
+
 ![delete](img/delete.png)
 
 #### Fase 2: Kubectl apply new deployment
+
+Vul alle velden in zoals op de foto en selecteer **use configuration file** en selecteer de deploymentfile uit de github articact folder.
 
 ![create](img/create.png)
 
 #### Fase 3: Kubectl update enviroment vars
 
-![set](img/set.png)
+Vul alle velden in zoals op de foto
+Bij arguments geef je de argumenten in die je nodig hebt bij het bouwen van de applicatie. Geef deze in in volgende vorm:
 
-TODO:
+> env deployment.apps/<deployment> KEY1=VALUE1 KEY2=VALUE2
 
-Aanmaken CD + uitleg
-runnen van de servicefile
+![set](img/!set.png)
+
+#### Fase 4: Finishing up
+
+Bij deze is de Continuous Deployment opgezet en is de applicatie bijna klar om te weken met kubernetes.
+
+### De finale manuele stap
+
+Voer nu lokaal het volgende commando uit.
+
+> Kubectl apply -f <projectname>deploymentfile.yaml
+> kubectl create -f <projectname>service.yaml
+
+Deze zullen automatisch een initiele deployment en een public ip anmaken voorde aplicatie.
+
+> kubectl get all
+
+Geeft ons een overzicht en de publieke ip adressen van de applicaties.
+
+### De flow
+
+Na deze hele configuratie zal de volgende workflow van start gaan.
