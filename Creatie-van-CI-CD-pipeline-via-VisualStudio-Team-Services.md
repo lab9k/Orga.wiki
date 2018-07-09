@@ -346,7 +346,7 @@ Bij deze is de Continuous Deployment opgezet en is de applicatie bijna klar om t
 
 Voer nu lokaal het volgende commando uit.
 
-> Kubectl apply -f <projectname>deploymentfile.yaml
+> Kubectl apply -f \<projectname\>deploymentfile.yaml
 > kubectl create -f <projectname>service.yaml
 
 Deze zullen automatisch een initiele deployment en een public ip anmaken voorde aplicatie.
