@@ -334,7 +334,7 @@ Vul alle velden in zoals op de foto en selecteer **use configuration file** en s
 Vul alle velden in zoals op de foto
 Bij arguments geef je de argumenten in die je nodig hebt bij het bouwen van de applicatie. Geef deze in in volgende vorm:
 
-> env deployment.apps/<deployment> KEY1=VALUE1 KEY2=VALUE2
+> env deployment.apps/\<deployment\> KEY1=VALUE1 KEY2=VALUE2
 
 ![set](img/!set.png)
 
@@ -347,7 +347,7 @@ Bij deze is de Continuous Deployment opgezet en is de applicatie bijna klar om t
 Voer nu lokaal het volgende commando uit.
 
 > Kubectl apply -f \<projectname\>deploymentfile.yaml
-> kubectl create -f <projectname>service.yaml
+> kubectl create -f \<projectname\>service.yaml
 
 Deze zullen automatisch een initiele deployment en een public ip anmaken voorde aplicatie.
 
