@@ -9,14 +9,14 @@
 
 ![img/workflow.gif](img/workflow.gif)
 
-Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Continuous Integration / Continuous Deployment** workflow op de Lab9K Kubernetes cluster. De Kubernetes cluster wordt gehost op de [Azure Cloud Services](https://portal.azure.com/#@fraipontsgmail.onmicrosoft.com/dashboard/private/798b8c65-0d25-4594-87d5-db45247ae010) van Lab9K. Hoe deze Kubernetes cluster aangemaakt is kan je bekijken in de wiki pagina \"[Creatie van een Kubernetes cluster en Docker images](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images)\" . De toegang tot dit portaal is noodzakelijk voor de succesvolle uitvoering van deze workflow. Zorg dus dat je de juiste credentials bezit alvorens aan de slag te gaan. Meer info kan je verkrijgen bij de Lab9K CEO [Hans Fraiponts](https://github.com/HansF) en bij Datacenter engineer [Pieter-Jan Philips](https://github.com/dhrpieterjan).
+Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Continuous Integration / Continuous Deployment** workflow op de Lab9K Kubernetes cluster. De Kubernetes cluster wordt gehost op de [Azure Cloud Services](https://portal.azure.com/#@fraipontsgmail.onmicrosoft.com/dashboard/private/798b8c65-0d25-4594-87d5-db45247ae010) van Lab9K. Hoe deze Kubernetes cluster aangemaakt is kan je bekijken in de wiki pagina \"[Creatie van een Kubernetes cluster en Docker images](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images)\". De toegang tot dit portaal is noodzakelijk voor de succesvolle uitvoering van deze workflow. Zorg dus dat je de juiste credentials bezit alvorens aan de slag te gaan. Meer info kan je verkrijgen bij de Lab9K CEO [Hans Fraiponts](https://github.com/HansF) en bij Datacenter engineer [Pieter-Jan Philips](https://github.com/dhrpieterjan).
 
 ## Prerequisites
 
 -   Werkende applicatie met versie controle via GitHub
     -   Repo op Lab9K GitHub account.
     -   Repo met master, development en release branch.
--   Docker geïnstallerd op uw pc
+-   Docker geïnstalleerd op uw pc
 -   Toegang tot het Lab9K Azure portaal.
 -   Toegang tot de Lab9K Visual Studio Team Services.
 
@@ -83,7 +83,7 @@ CMD npm start
 
 > Enkel de fields die mogen worden aangepast worden bekeken. De andere moeten onaangetast blijven.
 
--   Nodejs versie: bekijk [NodeJS versies](https://hub.docker.com/_/node/) op Dockerhub en neem de versie die je terugvind op uw locaal systeem via het commando `node --version`.
+-   Nodejs versie: bekijk [NodeJS versies](https://hub.docker.com/_/node/) op Dockerhub en neem de versie die je terugvind op uw lokaal systeem via het commando `node --version`.
 
 ```dockerfile
 FROM node:8.9-alpine
@@ -112,7 +112,7 @@ Vervang hier de projectnaam door de naam van het project zonder spatie!
 docker build -t localTestImage/<projectnaam> .
 ```
 
-Na het succesvol uitvoeren hiervan heeft en een image van de applicatie. Om deze container nu lokaal op te starten voert men dit uit: (lees eers de uitleg bij de variabelen)
+Na het succesvol uitvoeren hiervan heeft men een image van de applicatie. Om deze container nu lokaal op te starten voert men dit uit: (lees eerst de uitleg bij de variabelen)
 
 ```sh
 docker run --rm -p 80:3000 localTestImage/<projectnaam>
@@ -144,13 +144,13 @@ Log hiermee in op het Azure Developer portaal en ga naar de Kubernetes resource.
 az aks install-cli
 ```
 
--   Volgend commando zal de nodige credentials ophalen en in de kubeclt configfile `~/.kube/config` zetten:
+-   Volgend commando zal de nodige credentials ophalen en in de kubectl configfile `~/.kube/config` zetten:
 
 ```sh
 az aks get-credentials --resource-group lab9k-kubernetes-resource-group --name lab9k-kubernetes-cluster
 ```
 
--   Na het installeren van deze softwaren en creds kan men aan de hand van volgend commando het cluster dashboard bekijken:
+-   Na het installeren van deze software en creds kan men aan de hand van volgend commando het cluster dashboard bekijken:
     Meer info over de kubernetes Dashboard vind men [hier](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
 
 ```sh
@@ -288,8 +288,8 @@ Als laatste stap gaan we de update van de Dockerhub repository gaan gebruiken al
 #### Aanmaken van de Artifacts
 
 Klik bij de Artifacts op **+ Add**
-Als eerste articat gaan we de Lab9K Docker hub gaan toevoegen.
-Bij repository selecteer je de repositorie van de applicatie die je wenst te automatiseren.
+Als eerste artifact gaan we de Lab9K Docker hub gaan toevoegen.
+Bij repository selecteer je de repository van de applicatie die je wenst te automatiseren.
 
 ![dockerhubartifact](img/dha.png)
 
@@ -298,16 +298,16 @@ Om aan de depolyments file te kunnen moeten we hier ook toegang hebben tot de gi
 Zorg nogmaals dat alle velden overeenkomen met degene in de foto.
 Bij Source (repository) kies je de juiste repo en bij Source alias voeg je \_files toe aan de naam.
 
-![githubarticast](img/gha.png)
+![githubartifact](img/gha.png)
 
-Om de DC nu te automatiseren klik je op de bliksemschicht aan de dockerhun artifact en zet je de schakelaar aan. Nu zal de CD pipelina automatisch runnen wanneer de docker image op dockerhub geupdate wordt.
+Om de DC nu te automatiseren klik je op de bliksemschicht aan de dockerhub artifact en zet je de schakelaar aan. Nu zal de CD pipeline automatisch runnen wanneer de docker image op dockerhub geupdate wordt.
 ![cdau](img/cdau.png)
 
 #### Aanmaken van de Continuous Deployment pipeline
 
 1.  Bij de "Select a template" selecter je **"Deploy to a Kubernetes cluster"**
 2.  Vul bij **environment name** "\<projectName\> DEV Deployment" in.
-3.  klik vervlgens op "1 hase, 1 task"
+3.  klik vervolgens op "1 phase, 1 task"
     1.  ![1](img/1.png)
 
 #### Aanmaken verschillende fasen
@@ -319,7 +319,7 @@ Dit kan je doen door op de plus te klikken en voor de eerste 2 een "Deploy to ku
 
 #### Fase 1: Kubectl delete old deployment
 
-In de eerste fase gaat men de oude deployment verwijderen. Zorg ervoor dat elke waarde in de foto overeenkomt met de waarde in de release fase. De ware de van de **Arguments** moet je veranderen door locaal het commando uit te voeren `kubectl get deployments` en hier de deployment.apps/<deployment> waarde te gebruiken.
+In de eerste fase gaat men de oude deployment verwijderen. Zorg ervoor dat elke waarde in de foto overeenkomt met de waarde in de release fase. De waarde de van de **Arguments** moet je veranderen door lokaal het commando uit te voeren `kubectl get deployments` en hier de deployment.apps/<deployment> waarde te gebruiken.
 
 Aangezien deze deployment file niet aanwezig kan zijn zal een delete ook falen. Verander hiervoor onder het tabblad **Control Options** de **Run this task** waarde op **Even if a previous task has failed, unless the deployment was canceled**.
 
@@ -327,13 +327,14 @@ Aangezien deze deployment file niet aanwezig kan zijn zal een delete ook falen. 
 
 #### Fase 2: Kubectl apply new deployment
 
-Vul alle velden in zoals op de foto en selecteer **use configuration file** en selecteer de deploymentfile uit de github articact folder.
+Vul alle velden in zoals op de foto en selecteer **use configuration file** en selecteer de deploymentfile uit de github artifact folder.
 
 ![create](img/create.png)
 
 #### Fase 3: Kubectl update enviroment vars
 
-Vul alle velden in zoals op de foto
+Vul alle velden in zoals op de foto.
+
 Bij arguments geef je de argumenten in die je nodig hebt bij het bouwen van de applicatie. Geef deze in in volgende vorm:
 
 > env deployment.apps/\<deployment\> KEY1=VALUE1 KEY2=VALUE2
@@ -342,7 +343,7 @@ Bij arguments geef je de argumenten in die je nodig hebt bij het bouwen van de a
 
 #### Fase 4: Finishing up
 
-Bij deze is de Continuous Deployment opgezet en is de applicatie bijna klar om te weken met kubernetes.
+Bij deze is de Continuous Deployment opgezet en is de applicatie bijna klaar om te weken met kubernetes.
 
 ### De finale manuele stap
 
@@ -351,7 +352,7 @@ Voer nu lokaal het volgende commando uit.
 > Kubectl apply -f \<projectname\>deploymentfile.yaml
 > kubectl create -f \<projectname\>service.yaml
 
-Deze zullen automatisch een initiele deployment en een public ip anmaken voorde aplicatie.
+Deze zullen automatisch een initiele deployment en een public ip aanmaken voor de applicatie.
 
 > kubectl get all
 
