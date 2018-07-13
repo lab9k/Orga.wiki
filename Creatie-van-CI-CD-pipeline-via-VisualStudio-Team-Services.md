@@ -11,12 +11,12 @@
 
 Deze wiki pagina geeft een gedetailleerd stramien bij het opzetten van een **Continuous Integration / Continuous Deployment** workflow op de Lab9K Kubernetes cluster. De Kubernetes cluster wordt gehost op de [Azure Cloud Services](https://portal.azure.com/#@fraipontsgmail.onmicrosoft.com/dashboard/private/798b8c65-0d25-4594-87d5-db45247ae010) van Lab9K. Hoe deze Kubernetes cluster aangemaakt is kan je bekijken in de wiki pagina \"[Creatie van een Kubernetes cluster en Docker images](https://github.com/lab9k/Orga/wiki/Creatie-van-een-Kubernetes-cluster-en-Docker-images)\" . De toegang tot dit portaal is noodzakelijk voor de succesvolle uitvoering van deze workflow. Zorg dus dat je de juiste credentials bezit alvorens aan de slag te gaan. Meer info kan je verkrijgen bij de Lab9K CEO [Hans Fraiponts](https://github.com/HansF) en bij Datacenter engineer [Pieter-Jan Philips](https://github.com/dhrpieterjan).
 
-## prerequisites
+## Prerequisites
 
 -   Werkende applicatie met versie controle via GitHub
     -   Repo op Lab9K GitHub account.
     -   Repo met master, development en release branch.
--   Docker geinstallerd op uw pc
+-   Docker geïnstallerd op uw pc
 -   Toegang tot het Lab9K Azure portaal.
 -   Toegang tot de Lab9K Visual Studio Team Services.
 
